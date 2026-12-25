@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Feliz Navidad, Sam 🎄</title>
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Capas de ambiente -->
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Escena principal -->
+    <main class="scene">
+        <header class="hero">
+            <h1 class="hero__title">Feliz Navidad</h1>
+            <p class="hero__subtitle">Un detalle mágico hecho con cariño para ti, Sam ✨</p>
+        </header>
+
+        <section class="stage" aria-label="Árbol de Navidad, regalos y panda jugando">
+            <!-- Árbol SVG -->
+            <div class="tree-wrap">
+                <svg class="tree-svg" viewBox="0 0 400 430" role="img" aria-label="Árbol de Navidad iluminado">
+                    <defs>
+                        <radialGradient id="treeAura" cx="50%" cy="55%" r="50%">
+                            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.28"/>
+                            <stop offset="50%" stop-color="#38b000" stop-opacity="0.1"/>
+                            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <linearGradient id="pineTier1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2ea85c"/>
+                            <stop offset="45%" stop-color="#146c3c"/>
+                            <stop offset="100%" stop-color="#073b1e"/>
+                        </linearGradient>
+                        <linearGradient id="pineTier2" x1="15%" y1="0%" x2="90%" y2="100%">
+                            <stop offset="0%" stop-color="#27a055"/>
+                            <stop offset="50%" stop-color="#116134"/>
+                            <stop offset="100%" stop-color="#063318"/>
+                        </linearGradient>
+                        <linearGradient id="snowCap" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#dbeafe" stop-opacity="0"/>
+                        </linearGradient>
+
+                        <radialGradient id="starGrad" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#fffbe6"/>
+                            <stop offset="45%" stop-color="#ffd700"/>
+                            <stop offset="100%" stop-color="#e09f00"/>
+                        </radialGradient>
+
+                        <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+                            <feGaussianBlur stdDeviation="6" result="blur1"/>
+                            <feGaussianBlur stdDeviation="14" result="blur2"/>
+                            <feMerge>
+                                <feMergeNode in="blur2"/>
+                                <feMergeNode in="blur1"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <filter id="bulbGlow" x="-150%" y="-150%" width="400%" height="400%">
+                            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+
+                        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.55"/>
+                        </filter>
+                    </defs>
+
+                    <ellipse cx="200" cy="250" rx="195" ry="185" fill="url(#treeAura)"/>
+
+                    <!-- Tronco y base -->
+                    <rect x="180" y="362" width="40" height="48" rx="4" fill="#4a2c16"/>
+                    <rect x="188" y="362" width="10" height="48" fill="#6b3e1f" opacity="0.6"/>
+                    <path d="M150 405 Q200 392 250 405 L262 422 Q200 432 138 422 Z" fill="#9b2226" stroke="#ffd700" stroke-width="2"/>
+                    <path d="M162 408 Q200 399 238 408" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.7"/>
+
+                    <!-- Piso 5 -->
+                    <path d="M200 235 
+                             C178 270 145 305 122 332 
+                             C128 340 138 335 144 344
+                             C152 341 160 348 168 345
+                             C178 353 188 346 200 350
+                             C212 346 222 353 232 345
+                             C240 348 248 341 256 344
+                             C262 335 272 340 278 332
+                             C255 305 222 270 200 235 Z" fill="url(#pineTier2)" filter="url(#softShadow)"/>
+                    <path d="M122 332 C128 340 138 335 144 344 C148 342 153 345 158 344 C142 334 132 326 126 322 Z" fill="url(#snowCap)" opacity="0.55"/>
+
+                    <!-- Piso 4 -->
+                    <path d="M200 182 
+                             C182 212 155 246 134 272 
+                             C140 279 148 274 154 282
+                             C164 279 172 286 182 283
+                             C190 289 196 283 200 287
+                             C204 283 210 289 218 283
+                             C228 286 236 279 246 282
+                             C252 274 260 279 266 272
+                             C245 246 218 212 200 182 Z" fill="url(#pineTier2)" filter="url(#softShadow)"/>
+
+                    <!-- Piso 3 -->
+                    <path d="M200 132 
+                             C184 158 162 188 146 210 
+                             C152 216 158 212 164 218
+                             C173 216 180 222 190 219
+                             C196 224 202 219 210 219
+                             C220 222 227 216 236 218
+                             C242 212 248 216 254 210
+                             C238 188 216 158 200 132 Z" fill="url(#pineTier1)" filter="url(#softShadow)"/>
+
+                    <!-- Piso 2 -->
+                    <path d="M200 92 
+                             C188 112 172 134 158 152 
+                             C164 158 170 154 176 160
+                             C184 158 191 164 200 161
+                             C209 164 216 158 224 160
+                             C230 154 236 158 242 152
+                             C228 134 212 112 200 92 Z" fill="url(#pineTier1)" filter="url(#softShadow)"/>
+
+                    <!-- Piso 1 -->
+                    <path d="M200 58 
+                             C192 76 182 94 172 108 
+                             C178 113 184 110 190 115
+                             C197 114 203 114 210 115
+                             C216 110 222 113 228 108
+                             C218 94 208 76 200 58 Z" fill="url(#pineTier1)" filter="url(#softShadow)"/>
+
+                    <!-- Guirnalda dorada -->
+                    <g fill="none" stroke="#ffd700" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
+                        <path d="M168 112 Q200 132 232 112"/>
+                        <path d="M154 158 Q200 182 246 158"/>
+                        <path d="M142 216 Q200 246 258 216"/>
+                        <path d="M132 276 Q200 312 268 276"/>
+                        <path d="M122 336 Q200 376 278 336"/>
+                    </g>
+
+                    <!-- Luces -->
+                    <g class="bulbs">
+                        <circle class="bulb bulb--warm" cx="186" cy="88" r="4.2" style="--d:0s"/>
+                        <circle class="bulb bulb--red" cx="214" cy="94" r="4.2" style="--d:.4s"/>
+                        <circle class="bulb bulb--cyan" cx="200" cy="108" r="4.2" style="--d:.8s"/>
+                        <circle class="bulb bulb--gold" cx="178" cy="130" r="4.5" style="--d:.2s"/>
+                        <circle class="bulb bulb--pink" cx="222" cy="134" r="4.5" style="--d:.6s"/>
+                        <circle class="bulb bulb--green" cx="190" cy="150" r="4.5" style="--d:1s"/>
+                        <circle class="bulb bulb--warm" cx="212" cy="152" r="4.5" style="--d:1.4s"/>
+                        <circle class="bulb bulb--red" cx="168" cy="186" r="4.8" style="--d:.3s"/>
+                        <circle class="bulb bulb--cyan" cx="232" cy="188" r="4.8" style="--d:.7s"/>
+                        <circle class="bulb bulb--gold" cx="200" cy="198" r="4.8" style="--d:1.1s"/>
+                        <circle class="bulb bulb--green" cx="178" cy="210" r="4.8" style="--d:1.5s"/>
+                        <circle class="bulb bulb--pink" cx="222" cy="210" r="4.8" style="--d:.1s"/>
+                        <circle class="bulb bulb--warm" cx="158" cy="248" r="5" style="--d:.5s"/>
+                        <circle class="bulb bulb--pink" cx="242" cy="250" r="5" style="--d:.9s"/>
+                        <circle class="bulb bulb--cyan" cx="184" cy="260" r="5" style="--d:1.3s"/>
+                        <circle class="bulb bulb--red" cx="216" cy="262" r="5" style="--d:.2s"/>
+                        <circle class="bulb bulb--gold" cx="200" cy="276" r="5" style="--d:.8s"/>
+                        <circle class="bulb bulb--green" cx="148" cy="310" r="5.2" style="--d:.4s"/>
+                        <circle class="bulb bulb--gold" cx="252" cy="312" r="5.2" style="--d:1s"/>
+                        <circle class="bulb bulb--red" cx="176" cy="322" r="5.2" style="--d:1.6s"/>
+                        <circle class="bulb bulb--cyan" cx="224" cy="324" r="5.2" style="--d:.6s"/>
+                        <circle class="bulb bulb--pink" cx="200" cy="336" r="5.2" style="--d:.1s"/>
+                    </g>
+
+                    <!-- Esferas -->
+                    <g class="ornaments">
+                        <g class="ornament" style="--sway-delay: 0s">
+                            <line x1="174" y1="164" x2="174" y2="172" stroke="#ffd700" stroke-width="1.2"/>
+                            <circle cx="174" cy="180" r="8.5" fill="url(#ballRed)"/>
+                            <circle cx="171" cy="177" r="2.3" fill="#fff" opacity="0.75"/>
+                        </g>
+                        <g class="ornament" style="--sway-delay: .6s">
+                            <line x1="228" y1="166" x2="228" y2="174" stroke="#ffd700" stroke-width="1.2"/>
+                            <circle cx="228" cy="182" r="8" fill="url(#ballGold)"/>
+                            <circle cx="225" cy="179" r="2.2" fill="#fff" opacity="0.8"/>
+                        </g>
+                        <g class="ornament" style="--sway-delay: 1.1s">
+                            <line x1="192" y1="226" x2="192" y2="234" stroke="#ffd700" stroke-width="1.2"/>
+                            <circle cx="192" cy="243" r="9" fill="url(#ballBlue)"/>
+                            <circle cx="189" cy="240" r="2.4" fill="#fff" opacity="0.75"/>
+                        </g>
+                        <g class="ornament" style="--sway-delay: .3s">
+                            <line x1="222" y1="280" x2="222" y2="288" stroke="#ffd700" stroke-width="1.2"/>
+                            <circle cx="222" cy="298" r="10" fill="url(#ballRed)"/>
+                            <circle cx="218" cy="294" r="2.7" fill="#fff" opacity="0.8"/>
+                        </g>
+                        <g class="ornament" style="--sway-delay: .9s">
+                            <line x1="170" y1="292" x2="170" y2="300" stroke="#ffd700" stroke-width="1.2"/>
+                            <circle cx="170" cy="310" r="9.5" fill="url(#ballGold)"/>
+                            <circle cx="167" cy="306" r="2.5" fill="#fff" opacity="0.85"/>
+                        </g>
+                        <g class="ornament" style="--sway-delay: 1.5s">
+                            <line x1="236" y1="334" x2="236" y2="342" stroke="#ffd700" stroke-width="1.2"/>
+                            <circle cx="236" cy="351" r="9.5" fill="url(#ballBlue)"/>
+                            <circle cx="233" cy="347" r="2.5" fill="#fff" opacity="0.8"/>
+                        </g>
+                    </g>
+
+                    <defs>
+                        <radialGradient id="ballRed" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#ff8fa3"/>
+                            <stop offset="35%" stop-color="#e63946"/>
+                            <stop offset="100%" stop-color="#6a040f"/>
+                        </radialGradient>
+                        <radialGradient id="ballGold" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#fff9db"/>
+                            <stop offset="40%" stop-color="#ffd700"/>
+                            <stop offset="100%" stop-color="#9a6700"/>
+                        </radialGradient>
+                        <radialGradient id="ballBlue" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#ade8f4"/>
+                            <stop offset="40%" stop-color="#0096c7"/>
+                            <stop offset="100%" stop-color="#023e8a"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Estrella alineada exactamente en x=200 -->
+                    <g class="star-group" filter="url(#starGlow)">
+                        <g class="star-rays" transform="translate(200, 28)">
+                            <polygon points="0,-36 4,-8 0,0 -4,-8" fill="#fff3b0" opacity="0.7"/>
+                            <polygon points="0,36 4,8 0,0 -4,8" fill="#fff3b0" opacity="0.7"/>
+                            <polygon points="-36,0 -8,4 0,0 -8,-4" fill="#fff3b0" opacity="0.7"/>
+                            <polygon points="36,0 8,4 0,0 8,-4" fill="#fff3b0" opacity="0.7"/>
+                        </g>
+                        <polygon points="200,6 206.5,21.5 223.5,22.8 210.5,34 214.5,50.5 200,41.8 185.5,50.5 189.5,34 176.5,22.8 193.5,21.5"
+                                 fill="url(#starGrad)" stroke="#fff8dc" stroke-width="1.2" stroke-linejoin="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Colina de nieve -->
+            <div class="snow-hill" aria-hidden="true"></div>
+
+            <!-- PANDA JUGANDO EN LA NIEVE -->
+            <button class="panda-btn" id="panda-btn" aria-label="Panda jugando con la nieve">
+                <span class="panda-bubble" id="panda-bubble">¡Nieve! ❄️</span>
+                <div class="panda-wrap">
+                    <!-- Bolita de nieve que rebota -->
+                    <div class="panda-snowball" aria-hidden="true"></div>
+
+                    <svg class="panda-svg" viewBox="0 0 140 135" role="img" aria-label="Panda navideño">
+                        <defs>
+                            <radialGradient id="pandaFur" cx="40%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="75%" stop-color="#f1f5f9"/>
+                                <stop offset="100%" stop-color="#cbd5e1"/>
+                            </radialGradient>
+                            <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ef233c"/>
+                                <stop offset="100%" stop-color="#9b2226"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Sombra en la nieve -->
+                        <ellipse cx="70" cy="123" rx="40" ry="9" fill="rgba(15, 23, 42, 0.32)"/>
+
+                        <!-- Cuerpo y patitas -->
+                        <g class="panda-body">
+                            <!-- Pata trasera izquierda -->
+                            <ellipse cx="40" cy="112" rx="16" ry="11" fill="#1e293b"/>
+                            <!-- Pata trasera derecha -->
+                            <ellipse cx="98" cy="112" rx="16" ry="11" fill="#1e293b"/>
+                            <ellipse cx="98" cy="112" rx="7" ry="5" fill="#475569"/>
+                            <!-- Torso blanco -->
+                            <ellipse cx="70" cy="92" rx="35" ry="30" fill="url(#pandaFur)"/>
+                            <!-- Chaleco/Brazos negros -->
+                            <path d="M36 85 C32 102 46 114 58 112 C54 96 56 80 62 72 Z" fill="#1e293b"/>
+                            <path d="M104 85 C108 102 94 114 82 112 C86 96 84 80 78 72 Z" fill="#1e293b"/>
+
+                            <!-- Bufanda navideña -->
+                            <path d="M42 68 Q70 80 98 68 L95 79 Q70 90 45 79 Z" fill="url(#scarfGrad)"/>
+                            <path d="M84 75 L93 96 L81 98 L75 77 Z" fill="#c9184a"/>
+                            <path d="M86 90 L90 95 M81 91 L85 96" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Cabeza -->
+                            <g class="panda-head">
+                                <!-- Orejas -->
+                                <circle cx="44" cy="34" r="13" fill="#1e293b"/>
+                                <circle cx="96" cy="34" r="13" fill="#1e293b"/>
+                                <circle cx="44" cy="34" r="6" fill="#334155"/>
+                                <circle cx="96" cy="34" r="6" fill="#334155"/>
+
+                                <!-- Cara -->
+                                <ellipse cx="70" cy="52" rx="37" ry="32" fill="url(#pandaFur)"/>
+
+                                <!-- Manchas de ojos -->
+                                <ellipse cx="54" cy="50" rx="11" ry="13" transform="rotate(-18 54 50)" fill="#1e293b"/>
+                                <ellipse cx="86" cy="50" rx="11" ry="13" transform="rotate(18 86 50)" fill="#1e293b"/>
+
+                                <!-- Ojos brillantes -->
+                                <circle cx="56" cy="49" r="4" fill="#ffffff"/>
+                                <circle cx="57" cy="48" r="2" fill="#0f172a"/>
+                                <circle cx="84" cy="49" r="4" fill="#ffffff"/>
+                                <circle cx="83" cy="48" r="2" fill="#0f172a"/>
+
+                                <!-- Mejillas sonrojadas -->
+                                <ellipse cx="41" cy="61" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.65"/>
+                                <ellipse cx="99" cy="61" rx="6" ry="3.5" fill="#ff8fa3" opacity="0.65"/>
+
+                                <!-- Nariz y boquita -->
+                                <ellipse cx="70" cy="58" rx="4.5" ry="3" fill="#1e293b"/>
+                                <path d="M64 64 Q70 70 76 64" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Gorrito navideño -->
+                                <path d="M52 24 Q68 8 86 22 Q72 24 52 24 Z" fill="#e63946"/>
+                                <circle cx="88" cy="20" r="4.5" fill="#fff"/>
+                            </g>
+
+                            <!-- Mano saludando / lanzando nieve -->
+                            <g class="panda-paw">
+                                <ellipse cx="106" cy="76" rx="10" ry="8" fill="#1e293b"/>
+                                <circle cx="107" cy="74" r="4" fill="#64748b"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- Fila de regalos -->
+            <div class="gifts-row">
+                <div class="gift gift--left" aria-hidden="true">
+                    <div class="gift__shadow"></div>
+                    <div class="gift__lid"><span class="gift__bow"></span></div>
+                    <div class="gift__box">
+                        <span class="gift__ribbon-v"></span>
+                        <span class="gift__ribbon-h"></span>
+                    </div>
+                </div>
+
+                <button class="gift gift--main" id="open-letter-btn" aria-label="Abrir carta de Navidad">
+                    <span class="gift__badge">¡Toca para abrir! 💌</span>
+                    <div class="gift__shadow"></div>
+                    <div class="gift__beam" aria-hidden="true"></div>
+                    <div class="gift__envelope" aria-hidden="true">
+                        <span class="gift__envelope-heart">❤</span>
+                    </div>
+                    <div class="gift__lid">
+                        <span class="gift__bow"></span>
+                    </div>
+                    <div class="gift__box">
+                        <span class="gift__ribbon-v"></span>
+                        <span class="gift__ribbon-h"></span>
+                    </div>
+                    <span class="gift__sparkle-ring" aria-hidden="true"></span>
+                </button>
+
+                <div class="gift gift--right" aria-hidden="true">
+                    <div class="gift__shadow"></div>
+                    <div class="gift__lid"><span class="gift__bow"></span></div>
+                    <div class="gift__box">
+                        <span class="gift__ribbon-v"></span>
+                        <span class="gift__ribbon-h"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de la Carta -->
+    <div class="letter-modal" id="letter-modal" aria-hidden="true">
+        <div class="letter-modal__backdrop" id="close-backdrop"></div>
+
+        <article class="letter" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+            <button class="letter__close" id="close-letter-btn" aria-label="Cerrar carta">&times;</button>
+            <span class="letter__corner letter__corner--tl" aria-hidden="true"></span>
+            <span class="letter__corner letter__corner--tr" aria-hidden="true"></span>
+            <span class="letter__corner letter__corner--bl" aria-hidden="true"></span>
+            <span class="letter__corner letter__corner--br" aria-hidden="true"></span>
+
+            <div class="letter__header">
+                <span class="letter__icon">🎄</span>
+                <h2 class="letter__title" id="letter-title">Para ti, Sam</h2>
+                <div class="letter__divider">✦ ─── ❄ ─── ✦</div>
+            </div>
+
+            <div class="letter__body">
+                <p id="letter-content" class="letter__text">Cargando mensaje navideño...</p>
+            </div>
+
+            <div class="letter__footer">
+                <span class="letter__signature">Con cariño y buenos deseos</span>
+                <div class="letter__seal" title="Sello de Navidad">★</div>
+            </div>
+        </article>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
